@@ -7,9 +7,9 @@
   <meta name="description" content="去海宁中国皮革城买第一件皮草，查毛种价格、找楼座、看懂标签，逐项验货。含现场问价示例和本机比价本。">
   <title>海宁皮草手册 · 2026 冬季选购指南</title>
   <link rel="icon" href="./assets/hanger.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css">
-  <script defer src="./guide.js"></script>
-  <script defer src="./app.js"></script>
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script defer src="./guide.js?v=4"></script>
+  <script defer src="./app.js?v=4"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -50,20 +50,29 @@
     <div class="toolbar">
       <div class="row"><h2>价格速查</h2><button class="quiet" data-open="about"><svg><use href="#info"/></svg>价格说明</button></div>
       <div class="filters">
-        <label class="search"><svg><use href="#find"/></svg><input type="search" id="search" placeholder="搜毛种，如拼貂" aria-label="搜索毛种" autocomplete="off"></label>
+        <label class="search"><svg><use href="#find"/></svg><input type="search" id="search" placeholder="搜紫貂、整皮、车条" aria-label="搜索毛种、用料和工艺" autocomplete="off"></label>
         <label class="budget"><svg><use href="#filter"/></svg><span id="filter-title">全部预算</span>
           <select id="budget" aria-label="按单件预算筛选">
             <option value="0">全部预算</option><option value="1000">千元以内</option>
             <option value="3000">3 千以内</option><option value="6000">6 千以内</option>
-            <option value="10000">1 万以内</option><option value="more">1 万以上</option>
+            <option value="10000">1 万以内</option><option value="20000">2 万以内</option>
+            <option value="50000">5 万以内</option><option value="80000">8 万以内</option>
+            <option value="10000+">1 万以上</option><option value="30000+">3 万以上</option>
+            <option value="100000+">10 万以上</option>
           </select>
         </label>
       </div>
     </div>
+    <div class="modes"><a href="#prices">按毛种查价</a><a href="#craft">整皮和其他做法</a></div>
+    <div id="crafts" hidden>
+      <p>同一件衣服可以既是整皮，又是横排，还夹了革条。点一个词，看做法和价格。</p>
+      <div id="method-list"></div>
+      <div id="method-info" aria-live="polite"></div>
+    </div>
     <div id="result" aria-live="polite" hidden></div>
     <div id="catalog"></div>
-    <div id="empty" hidden><p>没找到匹配的毛种。试试「兔」或「貂」，也可以放宽预算。</p><button class="primary" id="reset">查看全部</button></div>
-    <p class="fine">按单件外套估预算，点开看款式和出处。毛料图由 AI 生成，仅作外观示意。</p>
+    <div id="empty" hidden><p></p><button class="primary" id="reset">查看全部报价</button></div>
+    <p class="fine">单件人民币。网店按商品标题和标价列示，材质未经核验。点开看出处和问法。毛料图由 AI 生成，仅作示意。</p>
     <noscript>请打开浏览器的 JavaScript 功能查看毛种卡片。11 月海宁走访中，一款小湖羊皮衣报价 6,000 多元，普通水貂大衣普遍过万元。</noscript>
   </section>
   <section id="market" class="page" hidden>
@@ -112,14 +121,14 @@
           <details open><summary>皮草、裘皮、毛皮</summary><p>平常说的天然皮草、裘皮，指带毛的动物皮。买衣服要看具体动物名和使用部位，比如「衣身 · 水貂毛皮」。</p></details>
           <details><summary>皮板、底绒、针毛</summary><p>皮板是承托毛的那层皮。用手轻轻拨开毛，靠里细软的短毛叫底绒，表面较长、较挺的叫针毛。只靠手感难以判断毛种。</p></details>
           <details><summary>水貂、貂绒、水貂绒</summary><p>后两个名字常见于针织或仿毛商品。想买水貂皮衣，就找衣身材质里的「水貂毛皮」。羊毛含量高也只说明用到了羊毛，无法证明带着皮板。</p></details>
-          <details><summary>紫标、皇冠、紫貂</summary><p>「紫标」「皇冠」可指不同拍卖体系的等级。「紫貂」才是动物名。听到「进口紫标」时，请店家指明毛种、等级出处和能对应到这件衣服的凭证。</p></details>
+          <details><summary>紫貂、紫貂领、紫标、皇冠、满天星</summary><p>紫貂是毛种。紫标、皇冠可指不同拍卖体系的等级。紫标水貂的衣身用的是水貂。紫貂领只说明领口用料。「满天星」通常形容银针分布，先问底色是否天然、针毛有无处理，再核对分级凭证。</p><p><a href="#sable">查看紫貂报价与区别</a></p></details>
           <details><summary>羊羔绒、羊剪绒、皮毛一体</summary><p>「羊羔绒」常用来描述卷绒外观。「羊剪绒」重点在剪短毛面。想买天然皮毛一体，确认毛和皮原本连在一起，要求看主体标识和皮板。只写「羊毛」还不够。</p></details>
         </div>
       </div>
       <div>
         <h2>制作与用料</h2>
         <div class="box glossary">
-          <details open><summary>整皮、拼皮、拼貂</summary><p>整皮款通常用多张完整皮料的主要部分裁制，照样有接缝。拼皮用较小皮块组合。拼貂也可能是真水貂，问清楚拼的是整件、袖底，还是只有腋下。</p></details>
+          <details open><summary>整皮、局部拼、碎拼</summary><p>整皮也有接缝。身整袖拼指衣身用整皮、袖子有拼料。拼貂也可以用真水貂，问清整件拼、块拼还是局部补料。</p><p><a href="#craft">按整皮、抽刀、夹革等做法查价</a></p></details>
           <details><summary>抽刀、穿刀</summary><p>制作中可将皮张切成细条再按版型缝合，调整长度和垂感。看到细密缝线，先问如何裁制，单凭缝线数量无法判断用了碎皮。</p></details>
           <details><summary>车条、编织</summary><p>车条常把毛皮条缝在底料上，编织则把皮条编入网眼等结构。轻轻拨开两条之间，看底布间距。喜欢轻便可以买，用料和覆盖度要单独比。</p></details>
           <details><summary>全挖、无腿位拼接</summary><p>店家可能用这些词描述是否去掉皮张腿部、哪些地方有拼料。让对方指给你看，写下哪些部位保证不用腿料。自己听不明白，就先别为这句承诺加钱。</p></details>
@@ -183,8 +192,10 @@
     <p>11 月当地记者听到的报价。小湖羊对应一款皮衣，水貂对应普通大衣。衣长、用料和等级都会影响价格。</p>
     <h3>档口个例、反季样本</h3>
     <p>来自消费者或社区整理。个别档口开价可能有议价空间，夏季库存也可能比冬季新货便宜。</p>
-    <h3>市场参考</h3>
-    <p>来自其他渠道、品牌或行业报道。相近毛种有时合并统计，点开单项可查看范围。预算筛选按示例价或区间下限匹配。</p>
+    <h3>网店标价和品牌价</h3>
+    <p>网店取商品页所列在售价，四舍五入到元，不扣优惠券。标题中的毛种和工艺是商家说法，没做实物鉴定。品牌价涵盖多款产品。两类价格都不能当作海宁现场成交价。</p>
+    <h3>怎么筛选？</h3>
+    <p>预算按每条样本单独筛选，区间只要有一部分符合就显示。只写「过万」的报价不推断能高到几万元。按做法筛选时，只列明示该用料或工艺的款式。点开卡片可查看该毛种的全部样本及出处。</p>
     <h3>原始报道与补充资料</h3>
     <div id="sources"></div>
     <p class="fine">插图仅演示外观。辨别实物请查标签、凭证和对应的检验报告。打开外部资料需要联网。</p>

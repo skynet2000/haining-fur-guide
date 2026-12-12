@@ -25,7 +25,7 @@ h2 { font-size:23px; letter-spacing:.02em }
 h3 { font-size:17px }
 .wrap { width:min(1096px,92%); margin:auto }
 header { background:var(--paper); border-bottom:1px solid var(--line) }
-.top,.brand,nav,nav a,.notes,.primary,.quiet,.season,.row,.filters,.filters label,.card,.card-title,footer,.sheet-bar,.detail,.record { display:flex; align-items:center }
+.top,.brand,nav,nav a,.notes,.primary,.quiet,.season,.row,.filters,.filters label,.card-head,.card-title,footer,.sheet-bar,.detail,.record { display:flex; align-items:center }
 .top,.row,.toolbar,.sheet-bar { justify-content:space-between }
 .top { height:76px }
 .brand,nav a,.primary { text-decoration:none }
@@ -58,19 +58,42 @@ input::placeholder { color:#897d85; opacity:1 }
 .budget { position:relative; font-size:15px; font-weight:500; white-space:nowrap }
 .budget select { position:absolute; inset:0; opacity:0; width:100%; height:100% }
 .budget.filtered { color:var(--wine); background:var(--pink); border-color:#dab0be }
+.modes { display:flex; width:min(390px,100%); background:#f3edf0; border-radius:13px; padding:4px; margin-bottom:16px }
+.modes a { flex:1; text-align:center; font-weight:550; padding:8px 1px; font-size:15px; color:#73616a; text-decoration:none; border-radius:10px }
+.modes .active { color:var(--wine); background:white; box-shadow:0 1px 5px #4712271c }
+.card-head { gap:15px; margin-bottom:10px }
+.card-head .copy { min-width:0 }
+.price-line { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:10px; border-top:1px solid #f1e9ed; font-size:15px; min-height:42px; line-height:1.4; padding:9px 0 }
+.price-line .source a { text-decoration:none; display:block; padding:6px 2px; margin:-3px 0 }
+.more { display:flex; align-items:center; justify-content:center; gap:5px; border-top:1px solid var(--line); font-size:14px; padding:10px 0 3px; color:var(--wine) }
+.more svg { width:16px; height:16px }
+.reading h3+.price-line,.reading .fine+.price-line { margin-top:12px }
+.reading .price-line { min-height:49px }
+.contrast { border:1px solid #e8c9d4; border-radius:13px; padding:15px; margin-top:18px; background:#fffafa }
+.contrast p { font-size:15px }
+.contrast p+.price-line { margin-top:12px }
+#crafts>p { font-size:15px; color:var(--muted); margin:0 0 12px }
+#method-list>div { display:flex; align-items:center; margin-bottom:6px }
+#method-list b { font-size:14px; width:94px }
+#method-list>div>div { display:flex; gap:6px; flex-wrap:wrap }
+#method-list button { border:1px solid var(--line); background:white; padding:7px 16px; font-size:15px; border-radius:11px; min-height:40px }
+#method-list [aria-pressed=true] { background:var(--wine); color:white; border-color:var(--wine) }
+#method-info { margin:16px 0; background:var(--pink); padding:19px; color:#533340; border-radius:15px; font-size:15px }
+#method-info p { margin-top:7px }
+#method-info p+p { padding-top:7px; border-top:1px solid #ecd3db; color:var(--wine) }
 #result { color:var(--muted); font-size:14px; margin:-3px 0 12px }
-#catalog { display:grid; grid-template-columns:1fr 1fr; gap:16px 20px }
-.card { gap:20px; padding:16px; background:white; border:1px solid var(--line); border-radius:18px; text-align:left; box-shadow:0 3px 10px #47212e06; transition:border-color .15s, box-shadow .15s }
-.swatch { display:block; width:110px; aspect-ratio:1; flex:none; border-radius:12px; background:#f1ebec url(./assets/swatches.webp) 0 0 / 306% 306% }
+#catalog { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:16px 20px }
+.card { display:block; width:100%; padding:16px 18px 8px; background:white; border:1px solid var(--line); border-radius:18px; text-align:left; box-shadow:0 3px 10px #47212e06; transition:border-color .15s, box-shadow .15s }
+.swatch { display:block; width:64px; aspect-ratio:1; flex:none; border-radius:12px; background:#f1ebec url(./assets/swatches.webp) 0 0 / 306% 306% }
 .copy { display:grid; gap:5px; flex:1 }
 .card-title { gap:10px }
 .card-title b { font-size:20px; letter-spacing:.025em }
 .source { font-size:12px; color:#71616b; line-height:1.65; background:#f5f2f3; border-radius:5px; padding:1px 6px; white-space:nowrap }
 .source.local { color:var(--wine); background:var(--pink) }
 .summary { font-size:15px; color:var(--muted) }
-.amount { font:650 23px/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif; color:var(--wine); margin-top:5px; font-variant-numeric:tabular-nums }
+.amount { font:650 17px/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif; color:var(--wine); white-space:nowrap; font-variant-numeric:tabular-nums }
 .amount small { font-size:.72em; font-weight:550; margin-right:2px }
-.card>svg { color:#9a8d95; margin-right:4px; width:19px }
+.card-head svg { color:#9a8d95; margin-right:4px; width:19px }
 #empty { text-align:center; padding:44px 8px; color:var(--muted) }
 #empty button { margin:18px auto }
 .fine,footer { font-size:14px; color:var(--muted); line-height:1.75 }
@@ -131,7 +154,7 @@ dialog::backdrop { background:#22142065; backdrop-filter:blur(3px) }
 #inside { padding-top:20px }
 .detail { gap:16px; margin-bottom:20px }
 .reading .fine { margin-top:16px }
-.detail .swatch { width:82px }
+.detail .swatch { width:62px }
 .detail p { font-size:14px; color:var(--muted); margin-top:4px }
 .reading h3:not(:first-child) { margin-top:22px }
 blockquote { padding:16px 18px; border-radius:12px; background:var(--pink); color:#63263c; font-size:17px; font-weight:500; margin-top:12px }
@@ -156,12 +179,12 @@ blockquote { padding:16px 18px; border-radius:12px; background:var(--pink); colo
   .cover { padding:32px 4% }
   .cover::before { width:58% }
   .brand { font-size:18px }
-  .card { padding:13px; gap:13px }
+  .card { padding:14px 15px 7px }
   .card-title b { font-size:18px }
-  .card .swatch { width:86px }
-  .card>svg { margin-right:0 }
+  .card .swatch { width:54px }
+  .card-head svg { margin-right:0 }
   .summary { font-size:14px }
-  .amount { font-size:21px }
+  .amount { font-size:16px }
   .copy { gap:3px }
   .columns { gap:16px }
   .box { padding-inline:18px }
@@ -197,14 +220,21 @@ blockquote { padding:16px 18px; border-radius:12px; background:var(--pink); colo
   .search input::placeholder { font-size:14px }
   .budget { font-size:14px }
   #catalog,.columns { grid-template-columns:1fr; gap:11px }
-  .card { gap:15px; padding:13px; border-radius:16px }
+  .card { border-radius:16px }
   .card-title { gap:9px }
-  .card .swatch { width:88px; border-radius:11px }
+  .card .swatch { border-radius:11px }
   .card-title b { font-size:18px }
   .source { font-size:11px }
   .copy { gap:4px }
-  .card>svg { width:17px }
-  .amount { margin-top:3px }
+  .card-head svg { width:17px }
+  .modes { width:100% }
+  .price-line { font-size:14px; gap:6px }
+  .card-head { gap:11px }
+  #method-list { display:grid; gap:6px }
+  #method-list>div { display:block }
+  #method-list b { margin-bottom:2px; display:block }
+  #method-list button { padding:6px 8px; font-size:14px }
+  #method-info { padding:15px }
   .fine,footer { font-size:13px }
   footer.wrap { margin-top:22px; padding:10px 0 16px; gap:0 10px }
   #offline { order:3; flex:0 0 100% }
@@ -223,11 +253,16 @@ blockquote { padding:16px 18px; border-radius:12px; background:var(--pink); colo
 @media (max-width:379px) {
   .wrap { width:calc(100% - 26px) }
   .toolbar { margin:10px 0 }
-  .card { padding:11px; gap:10px }
-  .card .swatch { width:74px }
+  .card { padding:11px 11px 6px }
+  .card .swatch { width:49px }
   .summary { font-size:13px }
   .source { font-size:11px; padding:1px 4px }
   .card-title { gap:6px }
+  .price-line { gap:5px; font-size:13px }
+  .price-line .amount { font-size:15px }
+  .card-head { gap:8px }
+  #method-list button { padding-inline:7px; font-size:13px }
+  .summary { line-height:1.35 }
   .card-title b { font-size:17px }
   .filters label { padding:0 9px; gap:5px }
   .search input::placeholder { font-size:13px }
