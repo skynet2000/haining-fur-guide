@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fffdfd">
+  <meta name="description" content="去海宁中国皮革城买第一件皮草，查毛种价格、找楼座、看懂标签，逐项验货。含现场问价示例和本机比价本。">
+  <title>海宁皮草手册 · 2026 冬季选购指南</title>
+  <link rel="icon" href="./assets/hanger.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./guide.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="note" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2.5"/><path d="M3 8h4m-4 8h4m4-8h5m-5 4h4"/></symbol>
+  <symbol id="tag" viewBox="0 0 24 24"><path d="M3 11.4V5a2 2 0 0 1 2-2h6.4a2 2 0 0 1 1.4.6l8.1 8a2 2 0 0 1 0 2.8l-6.5 6.5a2 2 0 0 1-2.8 0l-8-8.1a2 2 0 0 1-.6-1.4Z"/><circle cx="8.3" cy="8.3" r="1.4"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4.6v14c3-.6 7-.6 10 1.4 3-2 7-2 10-1.4v-14C19 4 15 4 12 6Zm0 0v14"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1.4"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2m-8 9 3 3 5-6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5V11m0-3.5v.1" stroke-width="2.2"/></symbol>
+  <symbol id="find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="filter" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.4"/><circle cx="14.5" cy="17" r="2.4"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="snow" viewBox="0 0 24 24"><path d="M12 1v22M9 4l3 3 3-3m-6 16 3-3 3 3M2.5 6.5l19 11M3.6 10.6l4.1-1.1-1.1-4.1m10.8 13.2-1.1-4.1 4.1-1.1M2.5 17.5l19-11M6.6 18.6l1.1-4.1-4.1-1.1m16.8-2.8-4.1-1.1 1.1-4.1"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap top">
+    <a href="#prices" class="brand"><img width="35" height="35" src="./assets/hanger.svg" alt="">海宁皮草手册</a>
+    <nav aria-label="选购手册">
+      <a href="#prices"><svg><use href="#tag"/></svg>查价格</a>
+      <a href="#market"><svg><use href="#map"/></svg>逛市场</a>
+      <a href="#terms"><svg><use href="#book"/></svg>懂行话</a>
+      <a href="#check"><svg><use href="#list"/></svg>验货单</a>
+    </nav>
+    <button class="notes" id="quotes"><svg><use href="#note"/></svg>比价本<span id="count"></span></button>
+  </div>
+</header>
+<main class="wrap">
+  <section id="prices" aria-label="价格速查">
+    <div class="cover">
+      <div class="season"><svg><use href="#snow"/></svg>2026 冬季版</div>
+      <h1>第一件皮草<wbr>怎么选？</h1>
+      <p>去海宁皮革城，先认毛种，再比做工。</p>
+      <button class="primary" data-open="start">新手先看 <svg><use href="#arrow"/></svg></button>
+    </div>
+    <div class="toolbar">
+      <div class="row"><h2>价格速查</h2><button class="quiet" data-open="about"><svg><use href="#info"/></svg>价格说明</button></div>
+      <div class="filters">
+        <label class="search"><svg><use href="#find"/></svg><input type="search" id="search" placeholder="搜毛种，如拼貂" aria-label="搜索毛种" autocomplete="off"></label>
+        <label class="budget"><svg><use href="#filter"/></svg><span id="filter-title">全部预算</span>
+          <select id="budget" aria-label="按单件预算筛选">
+            <option value="0">全部预算</option><option value="1000">千元以内</option>
+            <option value="3000">3 千以内</option><option value="6000">6 千以内</option>
+            <option value="10000">1 万以内</option><option value="more">1 万以上</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div id="result" aria-live="polite" hidden></div>
+    <div id="catalog"></div>
+    <div id="empty" hidden><p>没找到匹配的毛种。试试「兔」或「貂」，也可以放宽预算。</p><button class="primary" id="reset">查看全部</button></div>
+    <p class="fine">按单件外套估预算，点开看款式和出处。毛料图由 AI 生成，仅作外观示意。</p>
+    <noscript>请打开浏览器的 JavaScript 功能查看毛种卡片。11 月海宁走访中，一款小湖羊皮衣报价 6,000 多元，普通水貂大衣普遍过万元。</noscript>
+  </section>
+  <section id="market" class="page" hidden>
+    <h1>海宁中国皮革城</h1>
+    <p class="intro address">浙江省海宁市海州西路 201 号 <span>参考营业时间 09:00–17:00</span></p>
+    <div class="callout">
+      <h3>坐杭海城际，到「皮革城」下车</h3>
+      <p>逛 A、B、C 座可走 <b>D 口</b>，直接看 D 座的貂皮可走 <b>A 口</b>。出站时认准场馆名，按站内最新指示走。</p>
+      <p>自驾建议周末早一点到。离开车前，拍下楼座、楼层和车位号。各店开关门时间可能不同。</p>
+    </div>
+    <div class="columns">
+      <div>
+        <h2>按想买的逛</h2>
+        <div class="box route">
+          <div><b>A</b><div><h3>先试版型 · A 座二、三楼</h3><p>二楼看皮装，三楼看裘皮。找件合身的，记下衣长和袖长，下一家照这个尺寸比。</p></div></div>
+          <div><b>C</b><div><h3>狐狸、兔毛、拼貂 · C 座</h3><p>这里以批发为主。先问「单件卖吗？试穿后拿一件多少钱？」只接批发就换下一家。</p></div></div>
+          <div><b>AD</b><div><h3>皮毛一体 · A、D 座之间的天桥</h3><p>从 A 座往 D 座走，沿途试普通羊皮毛一体和小湖羊。都扣好领口，比重量和肩膀活动量。</p></div></div>
+          <div><b>D</b><div><h3>想看整貂 · D 座</h3><p>精品裘皮集中。用 A 座记下的同长度、同用料款来比，问清袖底和腋下有没有另外拼料。</p></div></div>
+        </div>
+      </div>
+      <div>
+        <h2>在店里照着问</h2>
+        <div class="box script">
+          <h3>先问材质</h3><p>“我想看衣身的成分标，袖子和领口也用这个料吗？”</p>
+          <h3>再问单件价</h3><p>“我自己穿，就买这一件。衣长多少？算上改袖子，一共多少？”</p>
+          <h3>两件看起来一样，价格却差很多</h3><p>“能把两件并排给我看看吗？贵的这件，具体哪几个地方用料不同？”</p>
+          <h3>决定前留个凭据</h3><p>“能在单据上写清楚毛种、拼接位置，还有改完袖子能不能退换吗？”</p>
+          <button class="primary" data-open="notebook"><svg><use href="#note"/></svg>打开比价本</button>
+        </div>
+      </div>
+    </div>
+    <p class="fine">楼座参考<a href="https://static.cninfo.com.cn/finalpage/2026-08-12/1225469469.PDF#page=66">海宁皮城 2026 年资料</a>，另见<a href="https://you.ctrip.com/sight/haining86/134219037.html">地址和时间</a>、<a href="https://news.hangzhou.com.cn/zjnews/content/2026-02/17/content_9179496.htm">城际到站指南</a>和<a href="https://zh.wikipedia.org/wiki/皮革城站#出入口">车站出口表</a>。</p>
+  </section>
+
+  <section id="terms" class="page" hidden>
+    <h1>听懂店里的行话</h1>
+    <p class="intro">先分清对方说的是毛种、用料，还是做法。</p>
+    <div class="callout label-demo">
+      <div><h3>拿到吊牌，先找「主体材质」</h3><p>这件衣服只有领子用了狐狸毛。衣身是羊毛皮，里料是化纤。比价时要找衣身也用羊毛皮的款。</p></div>
+      <div class="label"><strong>成分标示例</strong><dl><dt>衣身</dt><dd>羊毛皮</dd><dt>毛领</dt><dd>狐狸毛皮</dd><dt>里料</dt><dd>聚酯纤维</dd></dl></div>
+    </div>
+    <div class="columns">
+      <div>
+        <h2>毛种与标识</h2>
+        <div class="box glossary">
+          <details open><summary>皮草、裘皮、毛皮</summary><p>平常说的天然皮草、裘皮，指带毛的动物皮。买衣服要看具体动物名和使用部位，比如「衣身 · 水貂毛皮」。</p></details>
+          <details><summary>皮板、底绒、针毛</summary><p>皮板是承托毛的那层皮。用手轻轻拨开毛，靠里细软的短毛叫底绒，表面较长、较挺的叫针毛。只靠手感难以判断毛种。</p></details>
+          <details><summary>水貂、貂绒、水貂绒</summary><p>后两个名字常见于针织或仿毛商品。想买水貂皮衣，就找衣身材质里的「水貂毛皮」。羊毛含量高也只说明用到了羊毛，无法证明带着皮板。</p></details>
+          <details><summary>紫标、皇冠、紫貂</summary><p>「紫标」「皇冠」可指不同拍卖体系的等级。「紫貂」才是动物名。听到「进口紫标」时，请店家指明毛种、等级出处和能对应到这件衣服的凭证。</p></details>
+          <details><summary>羊羔绒、羊剪绒、皮毛一体</summary><p>「羊羔绒」常用来描述卷绒外观。「羊剪绒」重点在剪短毛面。想买天然皮毛一体，确认毛和皮原本连在一起，要求看主体标识和皮板。只写「羊毛」还不够。</p></details>
+        </div>
+      </div>
+      <div>
+        <h2>制作与用料</h2>
+        <div class="box glossary">
+          <details open><summary>整皮、拼皮、拼貂</summary><p>整皮款通常用多张完整皮料的主要部分裁制，照样有接缝。拼皮用较小皮块组合。拼貂也可能是真水貂，问清楚拼的是整件、袖底，还是只有腋下。</p></details>
+          <details><summary>抽刀、穿刀</summary><p>制作中可将皮张切成细条再按版型缝合，调整长度和垂感。看到细密缝线，先问如何裁制，单凭缝线数量无法判断用了碎皮。</p></details>
+          <details><summary>车条、编织</summary><p>车条常把毛皮条缝在底料上，编织则把皮条编入网眼等结构。轻轻拨开两条之间，看底布间距。喜欢轻便可以买，用料和覆盖度要单独比。</p></details>
+          <details><summary>全挖、无腿位拼接</summary><p>店家可能用这些词描述是否去掉皮张腿部、哪些地方有拼料。让对方指给你看，写下哪些部位保证不用腿料。自己听不明白，就先别为这句承诺加钱。</p></details>
+          <details><summary>毛领、内胆、整件</summary><p>衣领用狐狸毛、内胆用兔毛、外层用织物，可以出现在同一件衣服上。问价时拆开问三个部位。小票只写「皮草一件」太笼统。</p></details>
+        </div>
+      </div>
+    </div>
+    <p class="fine">进一步了解<a href="https://m.cqn.com.cn/cg/content/2021-06/22/content_8704905.htm">毛皮标识</a>、<a href="https://www3.xinhuanet.com/fashion/20260317/61bcb2e29b9947f4ba73d187d7afc2aa/c.html">皮毛一体</a>和<a href="https://www.huasipicao.com/list-8/show-131.html">裁皮工艺</a>。</p>
+  </section>
+
+  <section id="check" class="page" hidden>
+    <h1>付款前，逐项验货</h1>
+    <p class="intro">每试一件，重新勾一遍。遇到说不清或不肯写下来的关键承诺，可以先不买。</p>
+    <div class="columns">
+      <div>
+        <div class="row"><h2>这件检查了 <span id="done" aria-live="polite">0 / 7</span></h2><button class="quiet" id="restart">换一件，重置</button></div>
+        <div class="box checklist">
+          <label><input type="checkbox"><span><b>对材质</b>读衣身、袖子、毛领、里料各自的标识。主体材料与口头介绍一致吗？</span></label>
+          <label><input type="checkbox"><span><b>问拼接</b>请店家指出整皮、拼皮或车条的位置。重点看袖底、腋下和侧腰。</span></label>
+          <label><input type="checkbox"><span><b>看毛面</b>离开强射灯，顺着毛向看两边是否明显色差、露底或成片缺毛。</span></label>
+          <label><input type="checkbox"><span><b>摸皮板，查缝口</b>经店主同意，从现有开口看硬裂和开线。轻抚毛面，若成撮掉毛就先放下。</span></label>
+          <label><input type="checkbox"><span><b>扣好试穿</b>抬手、抱臂、坐下，看看肩背勒不勒、领口扎不扎、门襟是否平整。</span></label>
+          <label><input type="checkbox"><span><b>把承诺写清楚</b>写明材质、拼接位置、总价、改衣费用、退换条件。有溯源码就核对款号和报告。</span></label>
+          <label><input type="checkbox"><span><b>核对装袋的这一件</b>确认款号、颜色、尺码和试穿的一致。留好标签、单据和付款记录。</span></label>
+        </div>
+      </div>
+      <div>
+        <h2>让店家这样写</h2>
+        <div class="box receipt">
+          <h3>购物单据示例</h3>
+          <p>款号 ____ ，颜色 ____ ，尺码 ____ 。<br>衣身 ____ 毛皮，袖子 ____ ，领子 ____ 。<br>拼接部位 ____ ，改衣内容 ____ 。<br>含改衣共 ____ 元。<br>退换期限和条件 ____ ，店铺及联系方式 ____ 。</p>
+        </div>
+        <p class="fine">海宁市消保委处理过一起 8,500 元水貂大衣的工艺争议。关键承诺请写在单据或聊天记录里，先验实物再付款。<a href="https://www.zj315.org/News/ArticleDetail.aspx?iIY2ISQvqOAnE8GPIpP0EA=%3D">查看当地案例</a></p>
+        <div class="callout"><h3>回家怎么放？</h3><p>用宽肩衣架挂好，给毛面留出空间，避免暴晒和热风吹。先看洗护标，真毛皮需要清洗时找有毛皮护理经验的店。</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><div>非官方购物指南 · 2026.12.12 整理</div><span id="offline"></span><button class="quiet" data-open="about">资料与来源</button></footer>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-bar"><h2 id="sheet-title"></h2><button aria-label="关闭" id="dismiss"><svg><use href="#close"/></svg></button></div>
+  <div id="inside"></div>
+</dialog>
+<template id="start" data-title="第一次逛，先记三件事">
+  <div class="reading">
+    <h3>先挑想穿的感觉</h3>
+    <p>想要蓬松，试狐狸毛。想要短绒贴身，试獭兔。经常通勤，试羊皮毛一体。套在平时穿的毛衣外面，扣上走一圈再选。</p>
+    <h3>同样写「狐狸毛」，先看用在哪</h3>
+    <p>一件只在领口用狐狸，另一件衣身也用。即使都是真毛，价格也没法直接比。让店主指出衣身的材质标，再问整皮、拼皮还是车条。</p>
+    <h3>比三家，记同一种价格</h3>
+    <p>同毛种、同部位、同做法、同衣长，才好比。都问买一件含改衣的总价，记下楼座和店号。先别报最高预算，也不用照着吊牌机械砍半。</p>
+    <blockquote>“我想对一下这件的衣身和袖子。您能指给我看是哪种毛、哪里有拼接吗？”</blockquote>
+    <a class="primary" href="#market">去看逛店路线 <svg><use href="#arrow"/></svg></a>
+  </div>
+</template>
+<template id="about" data-title="这些价格怎么看？">
+  <div class="reading">
+    <p>2026 年 12 月 12 日整理。金额按女款成衣、单件人民币列出，适合决定从哪类开始试。没有可核实的全场实时成交价。</p>
+    <h3>海宁走访</h3>
+    <p>11 月当地记者听到的报价。小湖羊对应一款皮衣，水貂对应普通大衣。衣长、用料和等级都会影响价格。</p>
+    <h3>档口个例、反季样本</h3>
+    <p>来自消费者或社区整理。个别档口开价可能有议价空间，夏季库存也可能比冬季新货便宜。</p>
+    <h3>市场参考</h3>
+    <p>来自其他渠道、品牌或行业报道。相近毛种有时合并统计，点开单项可查看范围。预算筛选按示例价或区间下限匹配。</p>
+    <h3>原始报道与补充资料</h3>
+    <div id="sources"></div>
+    <p class="fine">插图仅演示外观。辨别实物请查标签、凭证和对应的检验报告。打开外部资料需要联网。</p>
+  </div>
+</template>
+<template id="notebook" data-title="比价本">
+  <form id="quote-form">
+    <label>店铺或档口<input name="shop" required maxlength="40" autocomplete="off" placeholder="如 A 座 3 楼，记下店号"></label>
+    <label>款式和用料<input name="item" required maxlength="80" placeholder="如 狐狸毛 60 cm，整皮，袖底拼接"></label>
+    <label>单件到手价（元）<input name="price" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="含改衣等费用"></label>
+    <button class="primary" type="submit">保存报价</button>
+  </form>
+  <p class="fine" id="privacy">仅保存在当前浏览器，不上传。换浏览器或清除网站数据后看不到记录。</p>
+  <div id="records" aria-live="polite"></div>
+</template>
+</body>
+</html>
