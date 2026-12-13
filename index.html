@@ -7,12 +7,13 @@
   <meta name="description" content="去海宁中国皮革城买第一件皮草，查毛种价格、找楼座、看懂标签，逐项验货。含现场问价示例和本机比价本。">
   <title>海宁皮草手册 · 2026 冬季选购指南</title>
   <link rel="icon" href="./assets/hanger.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=4">
-  <script defer src="./guide.js?v=4"></script>
-  <script defer src="./app.js?v=4"></script>
+  <link rel="stylesheet" href="./style.css?v=5">
+  <script defer src="./guide.js?v=5"></script>
+  <script defer src="./app.js?v=5"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="coat" viewBox="0 0 24 24"><path d="m9 3-5 2-3 12 4 1 2-7-1 10h12l-1-10 2 7 4-1-3-12-5-2H9Zm0 0 3 6 3-6m-3 6v12"/></symbol>
   <symbol id="note" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2.5"/><path d="M3 8h4m-4 8h4m4-8h5m-5 4h4"/></symbol>
   <symbol id="tag" viewBox="0 0 24 24"><path d="M3 11.4V5a2 2 0 0 1 2-2h6.4a2 2 0 0 1 1.4.6l8.1 8a2 2 0 0 1 0 2.8l-6.5 6.5a2 2 0 0 1-2.8 0l-8-8.1a2 2 0 0 1-.6-1.4Z"/><circle cx="8.3" cy="8.3" r="1.4"/></symbol>
   <symbol id="map" viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/></symbol>
@@ -32,6 +33,7 @@
     <a href="#prices" class="brand"><img width="35" height="35" src="./assets/hanger.svg" alt="">海宁皮草手册</a>
     <nav aria-label="选购手册">
       <a href="#prices"><svg><use href="#tag"/></svg>查价格</a>
+      <a href="#short"><svg><use href="#coat"/></svg>短貂问价</a>
       <a href="#market"><svg><use href="#map"/></svg>逛市场</a>
       <a href="#terms"><svg><use href="#book"/></svg>懂行话</a>
       <a href="#check"><svg><use href="#list"/></svg>验货单</a>
@@ -74,6 +76,57 @@
     <div id="empty" hidden><p></p><button class="primary" id="reset">查看全部报价</button></div>
     <p class="fine">单件人民币。网店按商品标题和标价列示，材质未经核验。点开看出处和问法。毛料图由 AI 生成，仅作示意。</p>
     <noscript>请打开浏览器的 JavaScript 功能查看毛种卡片。11 月海宁走访中，一款小湖羊皮衣报价 6,000 多元，普通水貂大衣普遍过万元。</noscript>
+  </section>
+  <section id="short" class="page" hidden>
+    <h1>短款水貂怎么选？</h1>
+    <p class="intro">先试直筒，再挑一件对比。点图换问法。</p>
+    <div class="columns">
+      <div>
+        <div id="cuts" role="group" aria-label="选一个想试的版型">
+          <button aria-pressed="true" data-say="小翻领、下摆直着落的，到胯这儿就行" data-fit="抬手再放下，看下摆会不会卡在胯上。">
+            <span aria-hidden="true"></span><b>翻领直筒</b><small>下摆直着落</small>
+          </button>
+          <button aria-pressed="false" data-say="领子能立起来、下摆收口的短夹克，到腰附近就行" data-fit="坐下来再起身，看收口勒不勒、后腰会不会露出来。">
+            <span aria-hidden="true"></span><b>立领夹克</b><small>下摆往里收</small>
+          </button>
+          <button aria-pressed="false" data-say="小圆领、下摆往外放一点的，到胯就行，别太蓬" data-fit="扣好后侧身照镜子，看背后会不会鼓起来。">
+            <span aria-hidden="true"></span><b>圆领小 A 款</b><small>下摆往外放</small>
+          </button>
+        </div>
+        <div class="callout opener" aria-live="polite">
+          <h3>进店照着说</h3>
+          <p>“老板，我想试短款水貂。拿件<span id="cut-say"></span>。衣身和袖子都要整皮，单买一件多少钱？”</p>
+          <p><b>试穿时</b>　<span id="cut-fit"></span></p>
+        </div>
+        <h2>看中一件，接着问</h2>
+        <div class="box route">
+          <div><b>1</b><div><h3>量衣长，方便去下一家比</h3><p>“能从后领根量到下摆给我看看吗？不算领子，多少厘米？”</p></div></div>
+          <div><b>2</b><div><h3>看标签，问拼料</h3><p>“能看看材质标吗？前后身、袖子和领子各是什么毛？袖底、腋下、侧腰有没有补小块？能指给我看看吗？”</p></div></div>
+          <div><b>3</b><div><h3>问单件到手价</h3><p>“这件改袖子、挪扣子另收费吗？我只买一件，全部算上最低多少钱？”</p></div></div>
+          <button id="short-note" class="primary" data-open="notebook"><svg><use href="#note"/></svg>记下这件的报价</button>
+        </div>
+      </div>
+      <div>
+        <h2>每件低于 1 万元，怎么谈？</h2>
+        <div class="box script">
+          <h3>店主先问预算</h3>
+          <p>“先拿两件差不多长的整貂给我试试，一件实惠点的，一件好一点的。两件各多少钱，差在哪儿？”</p>
+          <h3>说是进口母貂、全抽刀</h3>
+          <p>“这件的产地和公母有凭证能看吗？哪些地方做了抽刀？袖子有没有另外拼小块？”</p>
+          <h3>含改衣费达到 1 万元</h3>
+          <p>“这件超预算了。同样长的国产整貂，连改袖子能做到一万以下吗？有往季款也可以拿来看看。”</p>
+          <h3>决定买，先开单</h3>
+          <p>“麻烦把款号、衣身和袖子的毛种、拼料位置、含改衣的总价都写上。改过还能退换吗？条件也写一下。”</p>
+          <a href="#check">付款前对照验货单 →</a>
+        </div>
+        <h2>短款价格怎么比？</h2>
+        <div class="box short-prices">
+          <h3>海宁 8 月反季样本 · 女款</h3>
+          <div id="short-rows"></div>
+          <p class="fine">拼貂和整貂分开比。以上是<a href="https://post.smzdm.com/p/ak8xoq24/">夏季网友分享</a>，不能当冬季底价。<a href="https://zjnews.zjol.com.cn/yc/qmt/202611/t20261118_32034622.shtml">11 月海宁走访</a>提到普通水貂大衣普遍过万元，没单列短款。到店用相同衣长、相同用料比三家。</p>
+        </div>
+      </div>
+    </div>
   </section>
   <section id="market" class="page" hidden>
     <h1>海宁中国皮革城</h1>

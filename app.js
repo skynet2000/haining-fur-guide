@@ -207,9 +207,22 @@ function showNotebook(prefill) {
   }
 }
 
+function chooseCut(button) {
+  for (const cut of $('cuts').children) cut.setAttribute('aria-pressed', cut === button)
+  $('cut-say').textContent = button.dataset.say
+  $('cut-fit').textContent = button.dataset.fit
+  $('short-note').dataset.item = '短款水貂 · ' + button.querySelector('b').textContent
+}
+
+chooseCut($('cuts').firstElementChild)
+$('short-rows').innerHTML = guide.find(g => g.name === '水貂').prices
+  .filter(([label,,ref,tags='']) => ref === 'summer' && (label + tags).includes('短款'))
+  .map(row => priceRow(row)).join('')
+
 $('quotes').dataset.open = 'notebook'
 document.addEventListener('click', e => {
   const button = e.target.closest('button')
+  if (button?.dataset.say) chooseCut(button)
   if (button?.dataset.method) {
     method = button.dataset.method
     renderCatalog()

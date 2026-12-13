@@ -1,6 +1,6 @@
-const cacheName = 'haining-guide-v4'
-const pages = ['./?v=4', './index.html?v=4', './style.css?v=4', './app.js?v=4', './guide.js?v=4',
-  './assets/hanger.svg', './assets/cover.webp', './assets/swatches.webp']
+const cacheName = 'haining-guide-v5'
+const pages = ['./?v=5', './index.html?v=5', './style.css?v=5', './app.js?v=5', './guide.js?v=5',
+  './assets/hanger.svg', './assets/cover.webp', './assets/swatches.webp', './assets/cuts.svg']
 
 self.addEventListener('install', event => {
   const requests = pages.map(path => new Request(new URL(path, self.registration.scope), {cache:'reload'}))

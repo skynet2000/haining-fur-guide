@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 128" width="420" height="128">
+  <defs>
+    <linearGradient id="chestnut">
+      <stop stop-color="#624034"/><stop offset=".18" stop-color="#ad7a5a"/><stop offset=".4" stop-color="#98654b"/><stop offset=".5" stop-color="#77503f"/><stop offset=".72" stop-color="#ad7856"/><stop offset="1" stop-color="#664030"/>
+    </linearGradient>
+    <linearGradient id="coffee">
+      <stop stop-color="#342321"/><stop offset=".25" stop-color="#725043"/><stop offset=".5" stop-color="#432a27"/><stop offset=".74" stop-color="#775546"/><stop offset="1" stop-color="#332321"/>
+    </linearGradient>
+    <linearGradient id="honey">
+      <stop stop-color="#9b7760"/><stop offset=".22" stop-color="#dfc0a0"/><stop offset=".52" stop-color="#ba9373"/><stop offset=".73" stop-color="#e3c2a5"/><stop offset="1" stop-color="#9e795f"/>
+    </linearGradient>
+    <pattern id="pile" width="9" height="17" patternUnits="userSpaceOnUse">
+      <path d="M1 1v8m4-3v9m2-14v3" stroke="#ffefd7" stroke-opacity=".15" stroke-width=".9"/>
+      <path d="m2 10 1 6m4-9v8M4 1v3" stroke="#321a13" stroke-opacity=".2" stroke-width=".7"/>
+    </pattern>
+    <path id="straight" d="M54 14 32 22Q28 24 30 42l4 11-1 54Q70 111 107 107l-1-54 4-11q2-18-2-20L86 14Z"/>
+    <path id="bomber" d="M55 18 36 22Q18 26 19 46l-7 46q10 6 23 5l5-31q-6 23 0 30 30 7 60 0 6-7 0-30l5 31q13 1 23-5l-7-46q1-20-17-24L85 18Z"/>
+    <path id="swing" d="M55 14 35 21q4 29-12 84 47 13 94 0-16-55-12-84L85 14q-2 16-15 16T55 14Z"/>
+  </defs>
+  <g stroke="#50332b" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4">
+    <g fill="url(#chestnut)">
+      <path d="M34 22Q22 22 19 45l-9 60 21 4 11-58Z"/>
+      <path d="M106 22q12 0 15 23l9 60-21 4-11-58Z"/>
+      <use href="#straight"/><use href="#straight" fill="url(#pile)" stroke="none"/>
+      <path d="M47 21q23-12 46 0L70 46Z" fill="#412720"/>
+      <path d="M56 12q14-4 28 0L70 22Z" fill="#84523d"/>
+      <path d="M55 12Q44 14 39 33l16-3 15 14-3-19ZM85 12Q96 14 101 33l-16-3-15 14 3-19Z" fill="#ba8967"/>
+      <path d="M70 44v64M51 68 40 83m49-15 11 15M12 97l17 3m82 0 17-3" fill="none"/>
+      <path d="M45 80l7-9m43 9-7-9M73 47v57" stroke="#dfb28a" stroke-width="1" opacity=".7"/>
+    </g>
+    <g transform="translate(140)" fill="url(#coffee)" stroke="#382320">
+      <path d="m16 90 19 6-2 12-18-4Zm108 0-19 6 2 12 18-4ZM42 89h56v16q-28 4-56 0Z" fill="#543831"/>
+      <use href="#bomber"/><use href="#bomber" fill="url(#pile)" stroke="none"/>
+      <path d="M54 10q16-6 32 0l2 13H52Z" fill="#2b1e1c"/>
+      <path d="m52 10 18 6 18-6 1 16-19 5-19-5Z"/>
+      <path d="M70 17v89M37 26q-7 18 2 37m64-37q7 18-2 37M53 59 43 76m44-17 10 17" fill="none" stroke-width="2"/>
+      <path d="M71 17v88M45 76l9-15m41 15-9-15" stroke="#d7b696" stroke-width="1.2"/>
+      <rect x="68" y="29" width="5" height="9" rx="2" fill="#e3c49f"/>
+    </g>
+    <g transform="translate(280)" fill="url(#honey)" stroke="#7c563f">
+      <path d="M38 21Q23 21 18 48l-11 52 19 5 18-52Z"/>
+      <path d="M102 21q15 0 20 27l11 52-19 5-18-52Z"/>
+      <path d="M54 16q16-7 32 0L70 44Z" fill="#634231"/>
+      <use href="#swing"/><use href="#swing" fill="url(#pile)" stroke="none"/>
+      <path d="M51 16q3 19 19 19t19-19M70 31v80M50 41q1 31-9 64m49-64q-1 31 9 64" stroke-opacity=".6" fill="none"/>
+      <path d="m44 64 13 3-3 15-14-3Zm52 0-13 3 3 15 14-3Z" fill="#d5b290"/>
+      <g fill="#6c4635"><circle cx="70" cy="42" r="2.2"/><circle cx="70" cy="60" r="2.2"/><circle cx="70" cy="78" r="2.2"/></g>
+    </g>
+  </g>
+</svg>

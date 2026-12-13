@@ -2,6 +2,8 @@
 
 [打开手机网页版](https://skynet2000.github.io/haining-fur-guide/)
 
+[短貂问价](https://skynet2000.github.io/haining-fur-guide/#short) 可按图选翻领直筒、立领夹克或圆领小 A 款，查看每件低于 1 万元的试穿、问价和开单示例。
+
 面向初次在浙江海宁中国皮革城选购皮草的消费者。可按毛种、用料、工艺或预算查阅 39 条价格样本，查看逛店路线、行话解释和验货清单。比价本只使用当前浏览器的本地存储。
 
 [紫貂、紫貂领与紫标水貂](https://skynet2000.github.io/haining-fur-guide/#sable) · [整皮、局部拼、拼皮和其他做法](https://skynet2000.github.io/haining-fur-guide/#craft)

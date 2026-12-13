@@ -123,9 +123,25 @@ footer .quiet { margin-left:auto; color:var(--wine) }
 .script p { margin-bottom:20px }
 .route>div { display:flex; gap:16px; position:relative }
 .route>div+div { padding-top:24px }
-.route>div:not(:last-child)::before { content:""; position:absolute; width:1px; top:33px; bottom:-25px; left:17px; border-left:2px dotted #dab7c1 }
+.route>div:not(:last-of-type)::before { content:""; position:absolute; width:1px; top:33px; bottom:-25px; left:17px; border-left:2px dotted #dab7c1 }
 .route b { flex:none; width:36px; height:36px; background:var(--pink); border-radius:50%; color:var(--wine); text-align:center; line-height:36px; z-index:1 }
 .route h3 { margin-top:6px }
+#short { scroll-margin-top:110px }
+#cuts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-top:24px }
+#cuts button { padding:9px 3px 12px; border:1px solid var(--line); border-radius:15px; background:white }
+#cuts button[aria-pressed=true] { border-color:var(--wine); box-shadow:inset 0 0 0 1px var(--wine); color:var(--wine); background:#fff6f7 }
+#cuts span { display:block; aspect-ratio:140/128; background:url(./assets/cuts.svg) 0 0/300% 100% }
+#cuts button:nth-child(2) span { background-position:50% 0 }
+#cuts button:nth-child(3) span { background-position:100% 0 }
+#cuts small { display:block; margin-top:3px; color:var(--muted) }
+.opener { margin-top:12px; color:#472331 }
+.opener h3 { font-size:14px; color:var(--wine) }
+.opener p:first-of-type { font-size:18px; font-weight:500; line-height:1.6 }
+.opener p+p { border-top:1px solid #e8d6d9; margin-top:12px; padding-top:10px; font-size:15px; color:#694e59 }
+#short-note { width:100% }
+#short-rows { margin-top:12px }
+.short-prices .price-line { grid-template-columns:minmax(0,1fr) auto }
+.short-prices .source { display:none }
 .label-demo { display:flex; align-items:center; justify-content:space-between; gap:24px }
 .label-demo>div:first-child { max-width:580px }
 .label { padding:14px 20px; background:white; border-radius:5px; border:1px dashed #b8999d; width:245px; flex:none; text-align:center; font-size:15px; transform:rotate(-2deg); box-shadow:0 3px 9px #55132108 }
@@ -174,7 +190,7 @@ blockquote { padding:16px 18px; border-radius:12px; background:var(--pink); colo
 }
 @media (max-width:940px) {
   .top { height:68px }
-  nav { gap:18px; margin-right:0 }
+  nav { gap:12px; margin-right:0 }
   nav a { font-size:15px }
   .cover { padding:32px 4% }
   .cover::before { width:58% }
@@ -201,7 +217,7 @@ blockquote { padding:16px 18px; border-radius:12px; background:var(--pink); colo
   .notes { height:38px; padding:0 13px; font-size:14px; gap:5px }
   .notes svg { width:18px }
   nav { position:fixed; left:0; right:0; bottom:0; border-top:1px solid var(--line); background:white; padding:0 0 env(safe-area-inset-bottom); height:calc(67px + env(safe-area-inset-bottom)); gap:0; box-shadow:0 -4px 16px #38162005 }
-  nav a { width:25%; flex-direction:column; justify-content:center; gap:3px; font-size:13px; letter-spacing:.02em }
+  nav a { flex:1; flex-direction:column; justify-content:center; gap:3px; font-size:13px; letter-spacing:.02em }
   nav a svg { width:23px; height:23px }
   nav a[aria-current]::after { top:-1px; left:calc(50% - 20px); width:40px }
   main.wrap { padding-top:4px }
@@ -245,6 +261,10 @@ blockquote { padding:16px 18px; border-radius:12px; background:var(--pink); colo
   .columns { gap:0 }
   .columns h2 { margin:24px 0 12px }
   .callout { margin-top:17px; padding:18px }
+  #cuts { margin-top:16px; gap:7px }
+  #cuts b { font-size:15px }
+  #cuts small { font-size:13px }
+  #short .opener { margin-top:12px }
   .label-demo { display:block }
   .label { margin:19px auto 4px; max-width:100% }
   dialog { width:100%; max-width:100%; margin:auto 0 0; border-radius:22px 22px 0 0; padding:0 20px calc(22px + env(safe-area-inset-bottom)) }
@@ -271,4 +291,6 @@ blockquote { padding:16px 18px; border-radius:12px; background:var(--pink); colo
   .cover h1 { font-size:27px }
   .row { gap:5px }
   .sheet-bar h2 { font-size:19px }
+  #cuts b { font-size:14px }
+  #cuts small { font-size:12px }
 }
